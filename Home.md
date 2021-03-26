@@ -1,10 +1,47 @@
 # Incompact3d Reader
-![ParaView_1](https://user-images.githubusercontent.com/1124470/112692431-d540a200-8e76-11eb-8345-f5b96b345208.png)
+This repository contains two readers for the [Incompact3d](https://www.incompact3d.com/) simulation data. They are:
+1. Incompact3dReader - For instantaneous field data visualization 
+2. Incompact3dStatisticsReader - For visualizing the statistics fields
+
+## Loading the Incompact3dReader
+* Download `Incompact3dReader.py` file from the repository
+* Open ParaView. Select  **Tools** > **Manage Plugins...**
+<img src="https://user-images.githubusercontent.com/1124470/112692431-d540a200-8e76-11eb-8345-f5b96b345208.png" width="900">
+
+* Select **Load New** and open the downloaded python file
+
 ![ParaView_2](https://user-images.githubusercontent.com/1124470/112692476-eab5cc00-8e76-11eb-93ea-d63e2edb3231.png)
+
+
 ![ParaView_3](https://user-images.githubusercontent.com/1124470/112692478-ec7f8f80-8e76-11eb-9c53-2f8190221988.png)
+
+* The plugin is loaded and you can enable **Auto Load** under the plugin name if you want it available for all your future sessions.
+
 ![ParaView_4](https://user-images.githubusercontent.com/1124470/112692486-eee1e980-8e76-11eb-9fa8-86fe86556aff.png)
+
+* On successful loading of the plugin, if you select **File** > **Open**, you will see that the Incompact3d configuration files (*.i3d) are listed as a recognized file format. 
+
 ![ParaView_5](https://user-images.githubusercontent.com/1124470/112692493-f2757080-8e76-11eb-9e2e-1eef99f5e0a7.png)
+
+## Using the Incompact3dReader to read instantaneous data files
+* The reader assumes that the Incompact3d simulation was carried out in a chosen directory (say `SimulationDir`) where the *.i3d file is present. Additionally, the following structure should be followed:
+    1. `SimulationDir/data` contains the instantaneous data files
+    2. If a stretched grid is used in the simulation, the generated `yp.dat` file is kept in the `SimulationDir`
+These will be streamlined in the future as the reader matures in development. 
+
+* All the simulation details are read in from the *.i3d configuration file. The user should open the *.i3d file with **File** > **Open**, like below:
 ![ParaView_6](https://user-images.githubusercontent.com/1124470/112692496-f43f3400-8e76-11eb-8738-723db89a3ed3.png)
+
+
+* Once the configuration file *.i3d is chosen, the user has to provide the following further options in the **Properties** panel (see image below):
+    1. First file ID - The first file to be read. For example, if the first data of interest is written as `ux00015`,`uy00015`,etc., then enter **15** here.
+    2. Number of files - Total number of file instants to read. For example, to read all the instants 15-20, then enter **6** here.
+    3. Select whether the data is written in double precision. Single precision is the default. Check the compilation flags `-DSAVE_SINGLE` and `-DDOUBLE_PREC` in the Incompact3d `Makefile`.
+    4. Leading zeros used to fill in the filenames. For example, if the data files stored as `ux00015`,`ux00016`,etc., then enter **5** here.
 ![ParaView_7](https://user-images.githubusercontent.com/1124470/112692503-f6a18e00-8e76-11eb-83ba-cadf7e62bd93.png)
+
+* Upon clicking **Apply**, the datasets are loaded to ParaView pipeline and ready for post-processing. For now, only the pressure and velocity arrays are loaded. This will be expanded soon to include scalars. 
 ![ParaView_8](https://user-images.githubusercontent.com/1124470/112692505-f86b5180-8e76-11eb-9c74-6d1e248e51c9.png)
+
+* The data is loaded as Rectilinear Grid dataset, as can be seen from the Information panel. If more than one time instant is chosen to be read, they can be accessed in **Time** frame toolbar as shown below. 
 ![ParaView_9](https://user-images.githubusercontent.com/1124470/112692510-f99c7e80-8e76-11eb-8f7f-1d838d6cec9a.png)
