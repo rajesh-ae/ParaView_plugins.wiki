@@ -30,6 +30,7 @@ This repository contains two readers for [Incompact3d](https://www.incompact3d.c
 These will be streamlined in the future as the reader matures in development. 
 
 * All the simulation details are read in from the *.i3d configuration file. The user should open the *.i3d file with **File** > **Open**, like below:
+
 ![ParaView_6](https://user-images.githubusercontent.com/1124470/112692496-f43f3400-8e76-11eb-8738-723db89a3ed3.png)
 
 
