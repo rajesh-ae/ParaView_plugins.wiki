@@ -1,5 +1,5 @@
 # Incompact3d Reader
-This repository contains two readers for the [Incompact3d](https://www.incompact3d.com/) simulation data. They are:
+This repository contains two readers for [Incompact3d](https://www.incompact3d.com/) simulation data. They are:
 1. Incompact3dReader - For instantaneous field data visualization 
 2. Incompact3dStatisticsReader - For visualizing the statistics fields
 
