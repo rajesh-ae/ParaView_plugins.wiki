@@ -25,7 +25,7 @@ This repository contains two readers for [Incompact3d](https://www.incompact3d.c
 
 ## Using the Incompact3dReader to read instantaneous data files
 * The reader assumes that the Incompact3d simulation was carried out in a chosen directory (say `SimulationDir`) where the *.i3d file is present. Additionally, the following structure should be followed:
-    1. `SimulationDir/data` contains the instantaneous data files
+    1. **`SimulationDir/data`** contains the instantaneous data files
     2. If a stretched grid is used in the simulation, the generated `yp.dat` file is kept in the `SimulationDir`
 These will be streamlined in the future as the reader matures in development. 
 
@@ -37,12 +37,29 @@ These will be streamlined in the future as the reader matures in development.
 * Once the configuration file *.i3d is chosen, the user has to provide the following further options in the **Properties** panel (see image below):
     1. First file ID - The first file to be read. For example, if the first data of interest is written as `ux00015`,`uy00015`,etc., then enter **15** here.
     2. Number of files - Total number of file instants to read. For example, to read all the instants 15-20, then enter **6** here.
-    3. Select whether the data is written in double precision. Single precision is the default. Check the compilation flags `-DSAVE_SINGLE` and `-DDOUBLE_PREC` in the Incompact3d `Makefile`.
-    4. Leading zeros used to fill in the filenames. For example, if the data files stored as `ux00015`,`ux00016`,etc., then enter **5** here.
-![ParaView_7](https://user-images.githubusercontent.com/1124470/112692503-f6a18e00-8e76-11eb-83ba-cadf7e62bd93.png)
+    3. Leading zeros used to fill in the filenames. For example, if the data files are stored as `ux00015`,`ux00016`,etc., then enter **5** here.
+    4. Select whether the data is written in double precision. Single precision is the default. Check the compilation flags `-DSAVE_SINGLE` and `-DDOUBLE_PREC` in the Incompact3d `Makefile`.
+    5. Select whether the scalars are to be read in, if available. Note that the number of scalars is taken from the configuration file. 
 
-* Upon clicking **Apply**, the datasets are loaded to ParaView pipeline and ready for post-processing. For now, only the pressure and velocity arrays are loaded. This will be expanded soon to include scalars. 
-![ParaView_8](https://user-images.githubusercontent.com/1124470/112692505-f86b5180-8e76-11eb-9c74-6d1e248e51c9.png)
+![ParaView_7](https://user-images.githubusercontent.com/1124470/112760483-09d76980-8fef-11eb-89af-61ab9ac7750f.png)
+
+* Upon clicking **Apply**, the datasets are loaded to ParaView pipeline and ready for post-processing. 
+![ParaView_8](https://user-images.githubusercontent.com/1124470/112760614-997d1800-8fef-11eb-95ce-fab5e0983ac4.png)
 
 * The data is loaded as Rectilinear Grid dataset, as can be seen from the Information panel. If more than one time instant is chosen to be read, they can be accessed in **Time** frame toolbar as shown below. 
 ![ParaView_9](https://user-images.githubusercontent.com/1124470/112692510-f99c7e80-8e76-11eb-8f7f-1d838d6cec9a.png)
+
+# Incompact3d Statistics Data Reader
+The steps to install the Incompact3d Statistics Data Reader is similar to the Incompact3dReader.
+* Download the `Incompact3dStatisticsReader.py` file from the repository and load it as a plugin as above. 
+* This reader also uses the same *.i3d configuration file to read the parameters. So, upon loading both the plugins and selecting the *.i3d file in **File** > **Open**, you will see the following option to choose the reader:
+![ParaView_11](https://user-images.githubusercontent.com/1124470/112760774-13150600-8ff0-11eb-9504-42a693e975e9.png)
+
+* If the statistics data reader is chosen, then further options should be provided as given below (see the following image):
+    1. File ID - Statistics files ID to be read. For example, if the statistics files are `umean.dat00100`,`vmean.dat00100`,etc., then enter 100 here. **It is expected that these files are in the same directory as the *.i3d file.**
+    2. Leading zeros used to fill in the filenames. For the above example, this would be 5.
+    3. Select whether the data is written in double precision. Single precision is the default. Check the compilation flags `-DSAVE_SINGLE` and `-DDOUBLE_PREC` in the Incompact3d `Makefile`.
+    4. Select whether the scalars are to be read in, if available. Note that the number of scalars is taken from the configuration file. 
+
+![ParaView_10](https://user-images.githubusercontent.com/1124470/112760689-d2b58800-8fef-11eb-9612-d1eaa02b5f74.png)
+
