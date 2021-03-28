@@ -63,3 +63,8 @@ The steps to install the Incompact3d Statistics Data Reader is similar to the In
 
 ![ParaView_10](https://user-images.githubusercontent.com/1124470/112760689-d2b58800-8fef-11eb-9612-d1eaa02b5f74.png)
 
+# Current limitations / Features in development
+* No support yet for coarse resolution snapshots through the parameters in the configuration file. Works as it is for 2D planes though. Just set the third direction size to 1 in the *.i3d file. (Could be introduced as an user option...)
+* No parallel file reading support for large scale datasets. Need to do some benchmarking of the current method also.
+* Data array selection by the user while reading. 
+* Options for specifying directories of instantaneous and statistics data files. Currently hard coded to `data` and `SimulationDir`.  
